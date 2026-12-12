@@ -1,15 +1,6 @@
 # codex-skills
 
-`codex-skills` 是一个最小的 Codex repo marketplace。
-
-当前内容：
-
-- marketplace：`codex-skills`
-- plugin：`Portability Check`（`portability-check`）
-- plugin：`Go Call Graph Analyzer`（`go-call-graph-analyzer`）
-- plugin：`Java Call Graph Analyzer`（`java-call-graph-analyzer`）
-- plugin：`Knowledge PR`（`knowledge-pr`）
-- plugin：`Session Archive Checker`（`session-archive-checker`，含检查和尝试归档两个 Skill）
+Codex 插件市场。可安装的 Plugin 及其来源见 [marketplace.json](.agents/plugins/marketplace.json)。
 
 ## 安装
 
@@ -27,65 +18,24 @@ codex plugin marketplace add SubtleSpark/codex-skills
 codex plugin marketplace upgrade codex-skills
 ```
 
-## 核心概念
+## 仓库维护
 
-- `skill`：内容单元。真正写 workflow 指令的地方。
-- `plugin`：安装单元。把一个或多个 skill 打包给 Codex 安装。
-- `marketplace`：导入入口。告诉 Codex 这个仓库里有哪些 plugin 可以装。
+Plugin 是独立安装和版本管理的单元。一起交付的 Skill 放在同一个 Plugin 下，按需创建目录。
 
-## 当前目录结构
+| 位置 | 用途 |
+| --- | --- |
+| `.agents/plugins/marketplace.json` | 注册 Plugin 和安装来源 |
+| `plugins/<plugin>/` | `.codex-plugin/plugin.json` 声明版本、入口和展示信息，`assets/` 放插件图标等资源 |
+| `plugins/<plugin>/skills/<skill>/` | `SKILL.md` 写适用场景和执行规则，`agents/openai.yaml` 配置展示和调用方式 |
+| Skill 下的 `references/`、`assets/` | 按需查阅的资料、运行时使用的模板或素材 |
+| Skill 下的 `scripts/`、`tests/` | 该 Skill 的脚本和回归测试 |
+| 根目录的 `scripts/`、`.github/workflows/` | 仓库工具和自动化流程，如生成 [Token 报告](SKILL_TOKEN_REPORT.md) |
 
-```text
-codex-skills/
-├── .agents/
-│   └── plugins/
-│       └── marketplace.json
-├── README.md
-└── plugins/
-    ├── portability-check/
-    │   ├── .codex-plugin/plugin.json
-    │   └── skills/portability-check/
-    │       ├── SKILL.md
-    │       └── agents/openai.yaml
-    ├── go-call-graph-analyzer/
-    │   ├── .codex-plugin/plugin.json
-    │   └── skills/callgraph-analyzer/
-    │       ├── SKILL.md
-    │       └── ...
-    ├── java-call-graph-analyzer/
-    │   ├── .codex-plugin/plugin.json
-    │   └── skills/java-callgraph-analyzer/
-    │       ├── SKILL.md
-    │       └── ...
-    ├── session-archive-checker/
-    │   ├── .codex-plugin/plugin.json
-    │   └── skills/
-    │       ├── session-archive-checker/SKILL.md
-    │       └── try-archive/
-    │           ├── SKILL.md
-    │           ├── agents/openai.yaml
-    │           └── references/examples.md
-    └── knowledge-pr/
-        ├── .codex-plugin/plugin.json
-        └── skills/knowledge-pr/
-            ├── SKILL.md
-            └── agents/openai.yaml
-```
+### 设计决策
 
-## 当前对象
+ADR 放在 `docs/adr/<plugin>/`，每个 Plugin 独立编号，文件名用 `0001-主题.md`。只记录值得长期保留的背景、决定和取舍。同一决策涉及多个 Skill 时写在一篇里。
 
-- marketplace：`codex-skills`
-- plugin：`go-call-graph-analyzer`
-- plugin：`java-call-graph-analyzer`
-- skill：`callgraph-analyzer`
-- skill：`java-callgraph-analyzer`
-- plugin：`knowledge-pr`
-- skill：`knowledge-pr`
-- plugin：`session-archive-checker`
-- skill：`session-archive-checker`
-- skill：`try-archive`
-- plugin：`portability-check`
-- skill：`portability-check`
+示例 [会话归档的职责与判定原则](docs/adr/session-archive-checker/0001-会话归档的职责与判定原则.md)。
 
 ## 可移植性检查
 
@@ -126,13 +76,7 @@ Skill 的 `agents/openai.yaml` 设置 `allow_implicit_invocation: false`，禁�
 
 ## 会话检查与尝试归档
 
-安装 `Session Archive Checker` 即包含两个 Skill，无需分别安装：
+安装 `Session Archive Checker` 后可使用两个 Skill。
 
-- `$session-archive-checker`：只检查并给建议，不清理、不执行归档；原有标题标记规则不变。
-- `$try-archive`：先读取同插件的检查 Skill，完整检查通过后，清理明确安全的本次临时项，复查后直接归档当前会话。
-
-```text
-使用 $try-archive，处理安全的临时文件，检查通过后直接归档当前会话。
-```
-
-`try-archive` 设置 `allow_implicit_invocation: false`，仅明确调用，不会因问“能归档吗”就执行。未提交代码、有用途的文件及不能安全判断的可选项会保留，不自动 commit、push 或合并 PR。存在未完成事项或关键疑问时停止；环境不支持正式归档能力时不清理、不伪装成功。检查规则通过相对路径引用原 Skill，不维护第二份标准。
+- `$session-archive-checker` 只读检查任务、成果和遗留事项。本次未提交的正式改动默认阻止归档，除非你明确要求保留。
+- `$try-archive` 仅在明确调用时执行。它复用同一检查，先回收安全的临时资源，再集中询问需要你决定的事项。处理后复查，通过就归档当前会话。

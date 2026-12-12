@@ -1,7 +1,7 @@
 {
   "name": "session-archive-checker",
-  "version": "0.2.3",
-  "description": "Check session readiness; explicitly use try-archive to clean safe temporary files and archive the current session.",
+  "version": "0.3.0",
+  "description": "Check session readiness or explicitly request cleanup and archiving.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Session Archive Checker",
