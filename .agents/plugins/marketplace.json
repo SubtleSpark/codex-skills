@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "portability-check",
+      "source": {
+        "source": "local",
+        "path": "./plugins/portability-check"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "go-call-graph-analyzer",
       "source": {
         "source": "local",

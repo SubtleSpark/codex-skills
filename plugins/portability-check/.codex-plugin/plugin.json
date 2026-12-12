@@ -1,0 +1,13 @@
+{
+  "name": "portability-check",
+  "version": "0.1.0",
+  "description": "Find implicit dependencies that affect results when the environment changes.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Portability Check",
+    "shortDescription": "Find hidden dependencies that break reuse across environments",
+    "developerName": "jun",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}
