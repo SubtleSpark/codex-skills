@@ -1,0 +1,27 @@
+SKILL_TOKEN_REPORT.md
+  s_3198a253c247e2::t_9a4b117a5b0406 9,17
+plugins/go-call-graph-analyzer/.codex-plugin/plugin.json
+  s_3198a253c247e2::t_0331c752eb916a 3
+plugins/go-call-graph-analyzer/skills/callgraph-analyzer/SKILL.md
+  s_3198a253c247e2::t_689287ca9dd634 78
+plugins/go-call-graph-analyzer/skills/callgraph-analyzer/scripts/generate_callgraph_json.sh
+  s_3198a253c247e2::t_6ead40ddc7ac1b 21,64
+plugins/go-call-graph-analyzer/skills/callgraph-analyzer/scripts/mmd2svg.sh
+  s_3198a253c247e2::t_1284198bef2bb8 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c041630fd2141af9fd9b6bfd33dc849e19a80bea",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
