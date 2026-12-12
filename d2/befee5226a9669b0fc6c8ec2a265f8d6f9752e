@@ -1,0 +1,31 @@
+plugins/video-to-ppt/skills/video-to-ppt/scripts/ssim_audit.py
+  s_3198a253c247e2::t_b59deeeee0434f 126
+  s_3198a253c247e2::t_59158e48f4c211 9,144
+plugins/video-to-ppt/skills/video-to-ppt/scripts/stability_filter.py
+  s_3198a253c247e2::t_59158e48f4c211 7,67,83-85
+plugins/video-to-ppt/skills/video-to-ppt/scripts/auto_pdf.py
+  s_3198a253c247e2::t_59158e48f4c211 20,144,154,311,343,522-523,558-559
+plugins/video-to-ppt/skills/video-to-ppt/tests/test_ssim_audit.py
+  s_3198a253c247e2::t_59158e48f4c211 58
+  s_3198a253c247e2::t_b59deeeee0434f 101,112-114,148
+plugins/video-to-ppt/skills/video-to-ppt/tests/test_video_timeline.py
+  s_3198a253c247e2::t_b59deeeee0434f 50-52
+plugins/video-to-ppt/skills/video-to-ppt/scripts/manifest_io.py
+  s_3198a253c247e2::t_59158e48f4c211 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d2befee5226a9669b0fc6c8ec2a265f8d6f9752e",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
