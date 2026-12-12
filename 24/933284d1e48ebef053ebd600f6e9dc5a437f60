@@ -1,0 +1,27 @@
+SKILL_TOKEN_REPORT.md
+  s_3198a253c247e2::t_cfa9a9bd9f6c23 16-17
+plugins/visual-ddd-skill/skills/visual-ddd-skill/SKILL.md
+  s_3198a253c247e2::t_5c33dc5554587f 12
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/generate_class_dependencies_jsonl.sh
+  s_3198a253c247e2::t_93eae9bf75b27c 12
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/generate_class_layers_jsonl.sh
+  s_3198a253c247e2::t_3c8e61bff96d14 24
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/package_dependencies_to_mermaid.sh
+  s_3198a253c247e2::t_10283907d53fba 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "24933284d1e48ebef053ebd600f6e9dc5a437f60",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
