@@ -33,6 +33,13 @@ codex plugin marketplace upgrade codex-skills
 - `plugin`：安装单元。把一个或多个 skill 打包给 Codex 安装。
 - `marketplace`：导入入口。告诉 Codex 这个仓库里有哪些 plugin 可以装。
 
+## 设计决策
+
+ADR 按 Skill 存放在 `docs/adr/<skill-name>/`，各自独立编号。跨 Skill 的决定由负责该规则的 Skill 记录，其他 Skill 引用。
+
+- [session-archive-checker · 按会话责任判断归档](docs/adr/session-archive-checker/0001-按会话责任判断归档.md)
+- [try-archive · 复用检查并按授权收尾](docs/adr/try-archive/0001-复用检查并按授权收尾.md)
+
 ## 当前目录结构
 
 ```text
