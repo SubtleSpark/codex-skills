@@ -48,7 +48,7 @@ pHash：灰度LANCZOS缩为32×32，DCT-II左上8×8系数，与全部64个系�
 ## 输出与验证
 
 - slides.pdf / slides.pptx：按保留顺序逐页放置首次源图，页脚写时间和采样编号。
-- samples/：新采样时的全部原图；复用时直接引用既有图，不复制或改写。
+- 新采样原图保存在 `samples/`，清单中的 `image` 相对清单目录解析，可随整个输出目录移动。复用外部原图时保留绝对路径，不复制图片，仍需保留原图目录。
 - stability.json：全部原始帧的前后ID/SSIM、资格、拒绝原因、合格索引、N−1对比较数和计时。
 - hash-samples.json / hash-pages.json：原始序列中合格帧的双哈希归属与代表；清单仍含全部原始帧，被稳定性排除项没有hash及代表。
 - samples.json：全部采样的最终代表、页号及两个阶段归属；hash_representative_sample_id为第一阶段代表，ssim_input_sample_id为送入SSIM的hash代表。ssim_score_hash_rep_to_final_rep是hash代表与最终代表的分数，不能当作每张原始图都计算过SSIM。最终代表的hash距离可能超过第一阶段阈值，原hash距离另存phash_distance_to_hash_representative等字段。

@@ -5,6 +5,9 @@ import importlib
 import json
 from pathlib import Path
 import time
+from urllib.parse import quote
+
+from image_paths import image_records
 
 import numpy as np
 from PIL import Image
@@ -87,6 +90,7 @@ def audit_ssim(output, pages, width=960, height=540, review_threshold=0.995, ded
             writer.writerow([label] + [f'{value:.12f}' for value in row])
     order = [{key: page[key] for key in ('page', 'sample_id', 'timestamp_seconds', 'image', 'image_sha256')}
              for page in pages]
+    order = image_records(output, order)
     pairs = sorted(({'page_a': pages[i]['page'], 'sample_a': pages[i]['sample_id'],
                      'page_b': pages[j]['page'], 'sample_b': pages[j]['sample_id'],
                      'ssim': float(matrix[i, j])}
@@ -120,11 +124,15 @@ def audit_ssim(output, pages, width=960, height=540, review_threshold=0.995, ded
             f'<td title="{labels[i]} / {labels[j]}: {score:.6f}" '
             f'style="background:rgba(35,105,180,{max(0, min(1, score)):.3f})">{score:.3f}</td>'
             for j, score in enumerate(row)) + '</tr>')
+    def image_url(page):
+        path = Path(page['image'])
+        return path.as_uri() if path.is_absolute() else quote(path.as_posix())
+
     links = []
     for pair in pairs:
-        a, b = pages[pair['page_a']-1], pages[pair['page_b']-1]
+        a, b = order[pair['page_a']-1], order[pair['page_b']-1]
         links.append(f"<li>SSIM {pair['ssim']:.6f}: " + ' / '.join(
-            f'<a href="{html.escape(Path(p["image"]).as_uri(), quote=True)}">'
+            f'<a href="{html.escape(image_url(p), quote=True)}">'
             f'page {p["page"]}, sample {p["sample_id"]}, {p["timestamp_seconds"]}s</a>' for p in (a, b)) + '</li>')
     (output/'ssim-audit.html').write_text('<!doctype html><meta charset="utf-8">'
         '<title>Post-filter SSIM audit</title><style>body{font-family:system-ui;margin:24px}'

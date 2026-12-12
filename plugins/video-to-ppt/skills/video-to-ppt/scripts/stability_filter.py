@@ -4,6 +4,7 @@ import json
 import math
 import time
 
+from image_paths import image_ref
 from ssim_audit import prepare_ssim_image, require_ssim, ssim_parameters
 
 
@@ -63,7 +64,7 @@ def audit_stability(output, paths, interval, width=960, height=540, threshold=.9
                  'eligible': True, 'rejection_reasons': [], 'explicitly_skipped': True}
                 for i in range(len(paths))]
     for row, path in zip(rows, paths):
-        row.update(timestamp_seconds=row['sample_id']*interval, image=str(path))
+        row.update(timestamp_seconds=row['sample_id']*interval, image=image_ref(output, path))
     eligible = [r['sample_id'] for r in rows if r['eligible']]
     result = {'status': 'skipped' if skip else 'completed', 'sample_count': len(paths),
               'eligible_count': len(eligible), 'rejected_count': len(paths)-len(eligible),

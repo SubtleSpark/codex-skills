@@ -17,6 +17,8 @@ import sys
 import tempfile
 import time
 
+from image_paths import image_records
+
 try:
     import numpy as np
     import PIL
@@ -228,6 +230,11 @@ def sha256(path):
 
 def save_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
+
+def save_manifests(output, metadata, samples, pages, prefix=''):
+    for key, rows in [('samples', samples), ('pages', pages)]:
+        save_json(output/f'{prefix}{key}.json', {**metadata, key: image_records(output, rows)})
 
 
 def clock(seconds):
@@ -521,8 +528,7 @@ def main():
     metadata['hash_retained_pages'] = len(hash_pages)
     source_hash_samples, source_hash_pages = restore_source_ids(hash_samples, hash_pages, eligible_ids,
                                                                args.interval, stability['samples'])
-    save_json(output/'hash-samples.json', {**metadata, 'stage': 'hash_filter', 'samples': source_hash_samples})
-    save_json(output/'hash-pages.json', {**metadata, 'stage': 'hash_filter', 'pages': source_hash_pages})
+    save_manifests(output, {**metadata, 'stage': 'hash_filter'}, source_hash_samples, source_hash_pages, 'hash-')
     save_json(output/'stage-status.json', {'stage': 'hash_complete', 'sample_count': len(all_paths),
                                          'stability_eligible_samples': len(paths),
                                          'hash_retained_pages': len(hash_pages)})
@@ -539,7 +545,7 @@ def main():
         audit = {key: full_audit[key] for key in ('status', 'audit_only', 'automatic_deletions',
                   'shape', 'unique_comparisons', 'width', 'height', 'timings',
                   'symmetric', 'unit_diagonal', 'scikit_image_version')}
-        audit['report'] = str(output/'ssim-audit.html')
+        audit['report'] = 'ssim-audit.html'
         audit['implementation_sha256'] = sha256(Path(__file__).with_name('ssim_audit.py'))
         if args.ssim_mode == 'dedup':
             ssim_assignments = [(row['representative_input_index'], row['ssim'])
@@ -557,8 +563,7 @@ def main():
     metadata['hash_duplicate_rule'] = metadata['duplicate_rule']
     if not args.skip_ssim_audit and args.ssim_mode == 'dedup':
         metadata['duplicate_rule'] = 'hash-stage first representative, then SSIM >= threshold to the first retained hash representative; neither stage uses transitive closure'
-    save_json(output/'samples.json', {**metadata, 'samples': samples})
-    save_json(output/'pages.json', {**metadata, 'pages': pages})
+    save_manifests(output, metadata, samples, pages)
     save_json(output/'ssim-decisions.json', {'input_pages': len(hash_pages), 'retained_pages': len(pages),
         'mode': metadata['ssim_mode'], 'threshold': args.ssim_threshold, 'decisions': decisions,
         'merges': [decision for decision in decisions if not decision['retained']]})

@@ -109,6 +109,8 @@ class AuditTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 result = audit_ssim(root, pages, 96, 54, .99)
             self.assertEqual(pages, before)
+            name = Path(pages[0]["image"]).name
+            self.assertIn(f'href="{name}"', (root/"ssim-audit.html").read_text())
             self.assertTrue(result['audit_only'])
             self.assertEqual(result['automatic_deletions'], 0)
             self.assertEqual(result['unique_comparisons'], 3)

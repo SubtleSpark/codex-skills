@@ -33,12 +33,18 @@ class VideoTimelineTest(unittest.TestCase):
             self.assertAlmostEqual(first['duration_seconds'], 16)
             self.assertEqual(first['duration_basis'], 'video_stream_duration')
             self.assertEqual(first['sample_count'], 4)
-            reused = self.run_pipeline(video, root/'reused', '--samples-manifest', str(root/'first/samples.json'))
+            moved = (root/'first').rename(root/'搬迁 后')
+            for filename, key in [('samples', 'samples'), ('pages', 'pages'), ('hash-samples', 'samples'),
+                                  ('hash-pages', 'pages'), ('stability', 'samples'), ('ssim-audit', 'order')]:
+                rows = json.loads((moved/f'{filename}.json').read_text())[key]
+                for row in rows:
+                    self.assertTrue((moved/row['image']).is_file(), row['image'])
+            reused = self.run_pipeline(video, root/'reused', '--samples-manifest', str(moved/'samples.json'))
             self.assertTrue(reused['sampling_reused'])
             self.assertTrue(reused['source_video_reverified'])
             self.assertEqual((reused['duration_seconds'], reused['sample_count'], reused['retained_pages']),
                              (first['duration_seconds'], 4, first['retained_pages']))
-            for output in [root/'first', root/'reused']:
+            for output in [moved, root/'reused']:
                 samples = json.loads((output/'samples.json').read_text())['samples']
                 self.assertEqual([s['timestamp_seconds'] for s in samples], [0, 5, 10, 15])
 
@@ -72,7 +78,7 @@ class VideoTimelineTest(unittest.TestCase):
             for output, run in [(root/'first', first), (root/'reused', reused)]:
                 self.assertEqual((run['width'], run['height']), (108, 192))
                 pages = json.loads((output/'pages.json').read_text())['pages']
-                with Image.open(pages[0]['image']) as image:
+                with Image.open(output/pages[0]['image']) as image:
                     self.assertEqual(image.size, (108, 192))
                 pdf = PdfReader(output/'slides.pdf')
                 for page in pdf.pages:
