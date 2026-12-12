@@ -1,0 +1,21 @@
+README.md
+  s_3198a253c247e2::t_a5a68de1ac6d4e 3,21,23,25-32,34,36,38
+docs/adr/session-archive-checker/0001-会话归档的职责与判定原则.md
+  s_3198a253c247e2::t_853fa12ab522ea 1,5,7,9-10,12,14,16-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1541178a626296d8240e0c0e5752c6f24fdd745b",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
