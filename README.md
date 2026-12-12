@@ -93,7 +93,7 @@ codex-skills/
 
 ```text
 使用 $portability-check 检查这次改动。从别的目录运行，哪些输入或输出可能悄悄换了位置？
-使用 $portability-check 检查这份交接文档。新同事只有仓库和文档列出的权限，能复现结果吗？
+使用 $portability-check 检查这份部署文档。在干净环境中，仅安装列出的依赖能否复现结果？
 ```
 
 ## 知识回流

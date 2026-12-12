@@ -1,7 +1,7 @@
 {
   "name": "portability-check",
   "version": "0.1.0",
-  "description": "Review reusable work for hidden assumptions about its location, users and environment.",
+  "description": "Find implicit dependencies that affect results when the environment changes.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Portability Check",
