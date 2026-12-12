@@ -9,7 +9,7 @@ INCLUDE_PREFIX_ARG="${4:-}"
 
 mkdir -p "$(dirname "$OUTPUT_FILE")"
 
-CMD=("$SCRIPT_DIR/run-java.sh" JavaClassDependencyExporter --project "$PROJECT_DIR" --output "$OUTPUT_FILE")
+CMD=(java "$SCRIPT_DIR/JavaClassDependencyExporter.java" --project "$PROJECT_DIR" --output "$OUTPUT_FILE")
 if [[ -n "$CLASSPATH_ARG" ]]; then
   CMD+=(--classpath "$CLASSPATH_ARG")
 fi
