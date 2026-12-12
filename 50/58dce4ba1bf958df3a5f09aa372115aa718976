@@ -1,0 +1,28 @@
+README.md
+  s_3198a253c247e2::t_cac74f53bb2d5a 8,45-49,87-97
+.agents/plugins/marketplace.json
+  s_3198a253c247e2::t_cac74f53bb2d5a 8-18
+  s_3198a253c247e2::t_5a023bd2afb67c 7
+plugins/portability-check/.codex-plugin/plugin.json
+  s_3198a253c247e2::t_96b7344cfe23d7 1-13
+plugins/portability-check/skills/portability-check/SKILL.md
+  s_3198a253c247e2::t_5964fd4649b3fb 1-32
+plugins/portability-check/skills/portability-check/agents/openai.yaml
+  s_3198a253c247e2::t_92f1b1b7037c5c 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5058dce4ba1bf958df3a5f09aa372115aa718976",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
