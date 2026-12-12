@@ -1,0 +1,27 @@
+plugins/visual-ddd-skill/.codex-plugin/plugin.json
+  s_3198a253c247e2::t_af354098036d89 3
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/generate_class_dependencies_jsonl.sh
+  s_3198a253c247e2::t_44efefba7c3aba 12
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/generate_class_layers_jsonl.sh
+  s_3198a253c247e2::t_0c226ce6bf9ffc 24
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/package_dependencies_to_mermaid.sh
+  s_3198a253c247e2::t_a8411e16be3c77 10
+plugins/visual-ddd-skill/skills/visual-ddd-skill/scripts/run-java.sh
+  s_3198a253c247e2::t_238d44d1a37091 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d135e7f737faa57154527a7fd8578e2cce973f6",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
