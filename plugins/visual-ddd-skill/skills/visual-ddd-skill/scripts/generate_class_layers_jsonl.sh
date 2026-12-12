@@ -21,9 +21,7 @@ fi
 
 mkdir -p "$(dirname "$OUTPUT_FILE")"
 
-javac "$SCRIPT_DIR/JavaClassLayerExporter.java"
-
-CMD=(java -cp "$SCRIPT_DIR" JavaClassLayerExporter --project "$PROJECT_DIR" --output "$OUTPUT_FILE" --layer-config "$LAYER_CONFIG_ARG")
+CMD=("$SCRIPT_DIR/run-java.sh" JavaClassLayerExporter --project "$PROJECT_DIR" --output "$OUTPUT_FILE" --layer-config "$LAYER_CONFIG_ARG")
 if [[ -n "$CLASSPATH_ARG" ]]; then
   CMD+=(--classpath "$CLASSPATH_ARG")
 fi
