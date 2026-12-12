@@ -75,7 +75,7 @@ go run <skill-dir>/scripts/main.go \
 - 子串匹配：`-cut="DoBidding"` 匹配所有包含 "DoBidding" 的函数
 - 多个模式用逗号分隔：`-cut="DoBidding,srvadapi"`
 
-### 3. 转换为 SVG（可选）
+### 3. 转换为 SVG（可选，需要 npx）
 
 ```bash
 <skill-dir>/scripts/mmd2svg.sh <mmd文件>
