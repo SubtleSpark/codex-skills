@@ -1,6 +1,6 @@
 {
   "name": "video-to-ppt",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Sample video, require stability against both original neighbours, deduplicate with dual hashes and SSIM, and export first-qualified frames.",
   "author": {
     "name": "jun"

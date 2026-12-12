@@ -17,6 +17,8 @@ import sys
 import tempfile
 import time
 
+from manifest_io import save_json
+
 try:
     import numpy as np
     import PIL
@@ -139,7 +141,7 @@ def frame_records(paths, phashes, assignments, interval, dhashes=None):
     for i, (path, assignment) in enumerate(zip(paths, assignments)):
         representative, distance = assignment[:2]
         item = {'sample_id': i, 'timestamp_seconds': i * interval,
-                'image': str(path), 'phash': f'{phashes[i]:016x}',
+                'image': path, 'phash': f'{phashes[i]:016x}',
                 'retained': representative == i, 'representative_sample_id': representative,
                 'page': page_numbers[representative], 'distance_to_representative': distance}
         if dhashes is not None:
@@ -149,7 +151,7 @@ def frame_records(paths, phashes, assignments, interval, dhashes=None):
     pages = []
     for i in kept:
         page = {'page': page_numbers[i], 'sample_id': i, 'timestamp_seconds': samples[i]['timestamp_seconds'],
-                'image': str(paths[i]), 'image_sha256': sha256(paths[i]), 'phash': f'{phashes[i]:016x}',
+                'image': paths[i], 'image_sha256': sha256(paths[i]), 'phash': f'{phashes[i]:016x}',
                 'occurrences': []}
         if dhashes is not None:
             page['dhash'] = f'{dhashes[i]:016x}'
@@ -224,10 +226,6 @@ def sha256(path):
         for block in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
-
-
-def save_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
 
 def clock(seconds):
@@ -310,7 +308,7 @@ def export_pptx(path, pages, width, height, title):
     presentation.core_properties.title = title
     for page in pages:
         slide = presentation.slides.add_slide(presentation.slide_layouts[6])
-        slide.shapes.add_picture(page['image'], 0, 0, width=presentation.slide_width, height=image_height)
+        slide.shapes.add_picture(str(page['image']), 0, 0, width=presentation.slide_width, height=image_height)
         box = slide.shapes.add_textbox(Inches(.16), image_height, presentation.slide_width, Inches(.28))
         paragraph = box.text_frame.paragraphs[0]
         paragraph.text = f"{page['page']:03d} / {len(pages):03d}    First qualified frame {clock(page['timestamp_seconds'])}    Sample {page['sample_id']:06d}"
@@ -342,7 +340,7 @@ def export_pdf(path, pages, width, height, title, source_url):
     pdf.setTitle(title)
     pdf.setSubject(f'Automatic first-seen video frames; source: {source_url}')
     for page in pages:
-        pdf.drawImage(ImageReader(page['image']), 0, 20, width=page_width, height=image_height)
+        pdf.drawImage(ImageReader(str(page['image'])), 0, 20, width=page_width, height=image_height)
         pdf.setFillColorRGB(.25, .25, .25)
         pdf.setFont('Helvetica', 8)
         pdf.drawString(12, 7, f"{page['page']:03d} / {len(pages):03d}    First qualified frame {clock(page['timestamp_seconds'])}    Sample {page['sample_id']:06d}")
@@ -539,7 +537,7 @@ def main():
         audit = {key: full_audit[key] for key in ('status', 'audit_only', 'automatic_deletions',
                   'shape', 'unique_comparisons', 'width', 'height', 'timings',
                   'symmetric', 'unit_diagonal', 'scikit_image_version')}
-        audit['report'] = str(output/'ssim-audit.html')
+        audit['report'] = 'ssim-audit.html'
         audit['implementation_sha256'] = sha256(Path(__file__).with_name('ssim_audit.py'))
         if args.ssim_mode == 'dedup':
             ssim_assignments = [(row['representative_input_index'], row['ssim'])

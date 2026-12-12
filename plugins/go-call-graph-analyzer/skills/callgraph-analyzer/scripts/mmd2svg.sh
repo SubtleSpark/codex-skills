@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 # 将 mmd 文件转换为 svg
 # 用法: ./mmd2svg.sh [input.mmd]
 # 默认: .tmp/flowchart.mmd

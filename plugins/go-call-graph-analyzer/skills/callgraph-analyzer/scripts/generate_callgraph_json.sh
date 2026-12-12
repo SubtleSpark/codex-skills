@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 if [ $# -eq 0 ]; then
     echo -e "${RED}错误：缺少项目目录参数${NC}"
     echo "使用方法：$0 <项目目录> [输出文件路径]"
-    echo "示例：$0 /Users/zyb/work/dev/app/adxserver .tmp/callgraph.json"
+    echo "示例：$0 . .tmp/callgraph.json"
     exit 1
 fi
 
@@ -61,7 +61,7 @@ echo ""
 # 使用模板格式输出 JSON，每行一条记录
 # 创建临时文件存储错误信息
 ERROR_FILE=$(mktemp)
-trap "rm -f $ERROR_FILE" EXIT
+trap 'rm -f "$ERROR_FILE"' EXIT
 
 if ! callgraph -algo=vta -format='{"caller":"{{.Caller}}","callee":"{{.Callee}}","line":{{.Line}},"filename":"{{.Filename}}"}' ./... > "$OUTPUT_FILE" 2>"$ERROR_FILE"; then
     echo -e "${RED}callgraph 运行失败${NC}"

@@ -9,7 +9,7 @@ description: 手动触发时使用：通过静态分析 Java 源码生成 class 
 
 ## 前置依赖
 
-- JDK（需要 `javac`）
+- JDK 11+（用 `java` 直接运行源文件）
 - NPM（可选，仅用于 Mermaid 转 SVG）
 
 ## 使用步骤
