@@ -1,0 +1,23 @@
+README.md
+  s_3198a253c247e2::t_43d7f8b49688e2 36-42
+docs/adr/session-archive-checker/0001-按会话责任判断归档.md
+  s_3198a253c247e2::t_f768c0c5db9525 1-15
+docs/adr/try-archive/0001-复用检查并按授权收尾.md
+  s_3198a253c247e2::t_526ead1f6e42cb 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4396a6fbbbe250da7845654040f01941bf5cca35",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
