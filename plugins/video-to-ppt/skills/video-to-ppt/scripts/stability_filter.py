@@ -4,7 +4,7 @@ import json
 import math
 import time
 
-from image_paths import image_ref
+from manifest_io import save_json
 from ssim_audit import prepare_ssim_image, require_ssim, ssim_parameters
 
 
@@ -64,7 +64,7 @@ def audit_stability(output, paths, interval, width=960, height=540, threshold=.9
                  'eligible': True, 'rejection_reasons': [], 'explicitly_skipped': True}
                 for i in range(len(paths))]
     for row, path in zip(rows, paths):
-        row.update(timestamp_seconds=row['sample_id']*interval, image=image_ref(output, path))
+        row.update(timestamp_seconds=row['sample_id']*interval, image=path)
     eligible = [r['sample_id'] for r in rows if r['eligible']]
     result = {'status': 'skipped' if skip else 'completed', 'sample_count': len(paths),
               'eligible_count': len(eligible), 'rejected_count': len(paths)-len(eligible),
@@ -80,9 +80,9 @@ def audit_stability(output, paths, interval, width=960, height=540, threshold=.9
         result['status'] = 'no_eligible_samples'
         result['diagnostic'] = ('Fewer than 3 samples cannot have two original neighbours.' if len(paths)<3
                                 else 'No sample passes both original-neighbour SSIM comparisons.')
-    (output/'stability.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
-    (output/'stage-status.json').write_text(json.dumps({k: result[k] for k in
-        ('status', 'sample_count', 'eligible_count', 'rejected_count')}, indent=2)+'\n')
+    save_json(output/'stability.json', result)
+    save_json(output/'stage-status.json', {k: result[k] for k in
+        ('status', 'sample_count', 'eligible_count', 'rejected_count')})
     return result
 
 

@@ -47,6 +47,9 @@ class VideoTimelineTest(unittest.TestCase):
             for output in [moved, root/'reused']:
                 samples = json.loads((output/'samples.json').read_text())['samples']
                 self.assertEqual([s['timestamp_seconds'] for s in samples], [0, 5, 10, 15])
+                for sample in samples:
+                    self.assertEqual(sample['image'], sample['stability']['image'])
+                    self.assertEqual(Path(sample['image']).is_absolute(), output != moved)
 
     def test_missing_stream_duration_uses_video_packets_and_explicit_one_second_grid(self):
         with tempfile.TemporaryDirectory() as directory:

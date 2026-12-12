@@ -17,7 +17,7 @@ import sys
 import tempfile
 import time
 
-from image_paths import image_records
+from manifest_io import save_json
 
 try:
     import numpy as np
@@ -141,7 +141,7 @@ def frame_records(paths, phashes, assignments, interval, dhashes=None):
     for i, (path, assignment) in enumerate(zip(paths, assignments)):
         representative, distance = assignment[:2]
         item = {'sample_id': i, 'timestamp_seconds': i * interval,
-                'image': str(path), 'phash': f'{phashes[i]:016x}',
+                'image': path, 'phash': f'{phashes[i]:016x}',
                 'retained': representative == i, 'representative_sample_id': representative,
                 'page': page_numbers[representative], 'distance_to_representative': distance}
         if dhashes is not None:
@@ -151,7 +151,7 @@ def frame_records(paths, phashes, assignments, interval, dhashes=None):
     pages = []
     for i in kept:
         page = {'page': page_numbers[i], 'sample_id': i, 'timestamp_seconds': samples[i]['timestamp_seconds'],
-                'image': str(paths[i]), 'image_sha256': sha256(paths[i]), 'phash': f'{phashes[i]:016x}',
+                'image': paths[i], 'image_sha256': sha256(paths[i]), 'phash': f'{phashes[i]:016x}',
                 'occurrences': []}
         if dhashes is not None:
             page['dhash'] = f'{dhashes[i]:016x}'
@@ -226,15 +226,6 @@ def sha256(path):
         for block in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
-
-
-def save_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
-
-
-def save_manifests(output, metadata, samples, pages, prefix=''):
-    for key, rows in [('samples', samples), ('pages', pages)]:
-        save_json(output/f'{prefix}{key}.json', {**metadata, key: image_records(output, rows)})
 
 
 def clock(seconds):
@@ -317,7 +308,7 @@ def export_pptx(path, pages, width, height, title):
     presentation.core_properties.title = title
     for page in pages:
         slide = presentation.slides.add_slide(presentation.slide_layouts[6])
-        slide.shapes.add_picture(page['image'], 0, 0, width=presentation.slide_width, height=image_height)
+        slide.shapes.add_picture(str(page['image']), 0, 0, width=presentation.slide_width, height=image_height)
         box = slide.shapes.add_textbox(Inches(.16), image_height, presentation.slide_width, Inches(.28))
         paragraph = box.text_frame.paragraphs[0]
         paragraph.text = f"{page['page']:03d} / {len(pages):03d}    First qualified frame {clock(page['timestamp_seconds'])}    Sample {page['sample_id']:06d}"
@@ -349,7 +340,7 @@ def export_pdf(path, pages, width, height, title, source_url):
     pdf.setTitle(title)
     pdf.setSubject(f'Automatic first-seen video frames; source: {source_url}')
     for page in pages:
-        pdf.drawImage(ImageReader(page['image']), 0, 20, width=page_width, height=image_height)
+        pdf.drawImage(ImageReader(str(page['image'])), 0, 20, width=page_width, height=image_height)
         pdf.setFillColorRGB(.25, .25, .25)
         pdf.setFont('Helvetica', 8)
         pdf.drawString(12, 7, f"{page['page']:03d} / {len(pages):03d}    First qualified frame {clock(page['timestamp_seconds'])}    Sample {page['sample_id']:06d}")
@@ -528,7 +519,8 @@ def main():
     metadata['hash_retained_pages'] = len(hash_pages)
     source_hash_samples, source_hash_pages = restore_source_ids(hash_samples, hash_pages, eligible_ids,
                                                                args.interval, stability['samples'])
-    save_manifests(output, {**metadata, 'stage': 'hash_filter'}, source_hash_samples, source_hash_pages, 'hash-')
+    save_json(output/'hash-samples.json', {**metadata, 'stage': 'hash_filter', 'samples': source_hash_samples})
+    save_json(output/'hash-pages.json', {**metadata, 'stage': 'hash_filter', 'pages': source_hash_pages})
     save_json(output/'stage-status.json', {'stage': 'hash_complete', 'sample_count': len(all_paths),
                                          'stability_eligible_samples': len(paths),
                                          'hash_retained_pages': len(hash_pages)})
@@ -563,7 +555,8 @@ def main():
     metadata['hash_duplicate_rule'] = metadata['duplicate_rule']
     if not args.skip_ssim_audit and args.ssim_mode == 'dedup':
         metadata['duplicate_rule'] = 'hash-stage first representative, then SSIM >= threshold to the first retained hash representative; neither stage uses transitive closure'
-    save_manifests(output, metadata, samples, pages)
+    save_json(output/'samples.json', {**metadata, 'samples': samples})
+    save_json(output/'pages.json', {**metadata, 'pages': pages})
     save_json(output/'ssim-decisions.json', {'input_pages': len(hash_pages), 'retained_pages': len(pages),
         'mode': metadata['ssim_mode'], 'threshold': args.ssim_threshold, 'decisions': decisions,
         'merges': [decision for decision in decisions if not decision['retained']]})

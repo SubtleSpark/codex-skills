@@ -55,7 +55,7 @@ class AuditTest(unittest.TestCase):
             self.assertEqual(samples[2]['ssim_score_hash_rep_to_final_rep'], .998)
             self.assertEqual(samples[2]['distance_to_representative'], 3)
             self.assertEqual(samples[2]['phash_distance_to_hash_representative'], 0)
-            self.assertEqual(pages[0]['image'], str(paths[0]))
+            self.assertEqual(pages[0]['image'], paths[0])
             self.assertEqual([o['sample_id'] for o in pages[0]['occurrences']], [0, 1, 2])
             self.assertEqual(decisions[1]['representative_sample_id'], 0)
 
@@ -98,7 +98,7 @@ class AuditTest(unittest.TestCase):
             path = root/f'{sample}.png'
             fixture(layout).save(path)
             pages.append({'page': number, 'sample_id': sample, 'timestamp_seconds': sample*5,
-                          'image': str(path), 'image_sha256': sha256(path)})
+                          'image': path, 'image_sha256': sha256(path)})
         return pages
 
     def test_matrix_identity_symmetry_order_and_no_selection_changes(self):
@@ -109,7 +109,9 @@ class AuditTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 result = audit_ssim(root, pages, 96, 54, .99)
             self.assertEqual(pages, before)
-            name = Path(pages[0]["image"]).name
+            name = pages[0]['image'].name
+            saved = json.loads((root/'ssim-audit.json').read_text())
+            self.assertEqual(saved['order'][0]['image'], name)
             self.assertIn(f'href="{name}"', (root/"ssim-audit.html").read_text())
             self.assertTrue(result['audit_only'])
             self.assertEqual(result['automatic_deletions'], 0)
@@ -143,7 +145,7 @@ class AuditTest(unittest.TestCase):
             manifest.write_text(json.dumps({'sampling': 'all fixed-grid samples; no MAE prefilter',
                 'sample_count': 3, 'interval_seconds': 5, 'duration_seconds': 11,
                 'source_video_sha256': sha256(video),
-                'samples': [{'sample_id': i, 'timestamp_seconds': i*5, 'image': p['image']}
+                'samples': [{'sample_id': i, 'timestamp_seconds': i*5, 'image': str(p['image'])}
                             for i, p in enumerate(original)]}))
             output = root/'out'
             command = ['auto_pdf.py', str(video), str(output), '--samples-manifest', str(manifest),

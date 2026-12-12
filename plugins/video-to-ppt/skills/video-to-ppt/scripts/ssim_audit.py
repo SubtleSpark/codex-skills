@@ -3,11 +3,10 @@ import csv
 import html
 import importlib
 import json
-from pathlib import Path
 import time
 from urllib.parse import quote
 
-from image_paths import image_records
+from manifest_io import output_ref, save_json
 
 import numpy as np
 from PIL import Image
@@ -90,7 +89,6 @@ def audit_ssim(output, pages, width=960, height=540, review_threshold=0.995, ded
             writer.writerow([label] + [f'{value:.12f}' for value in row])
     order = [{key: page[key] for key in ('page', 'sample_id', 'timestamp_seconds', 'image', 'image_sha256')}
              for page in pages]
-    order = image_records(output, order)
     pairs = sorted(({'page_a': pages[i]['page'], 'sample_a': pages[i]['sample_id'],
                      'page_b': pages[j]['page'], 'sample_b': pages[j]['sample_id'],
                      'ssim': float(matrix[i, j])}
@@ -125,7 +123,7 @@ def audit_ssim(output, pages, width=960, height=540, review_threshold=0.995, ded
             f'style="background:rgba(35,105,180,{max(0, min(1, score)):.3f})">{score:.3f}</td>'
             for j, score in enumerate(row)) + '</tr>')
     def image_url(page):
-        path = Path(page['image'])
+        path = output_ref(output, page['image'])
         return path.as_uri() if path.is_absolute() else quote(path.as_posix())
 
     links = []
@@ -143,5 +141,5 @@ def audit_ssim(output, pages, width=960, height=540, review_threshold=0.995, ded
         f'<h2>Pairs ≥ {review_threshold}</h2><ul>' + ''.join(links) + '</ul>'
         '<h2>Matrix in hash-filtered input order</h2><div class="matrix"><table>' + ''.join(cells) + '</table></div>')
     result['timings']['total_seconds'] = time.perf_counter() - total_start
-    (output/'ssim-audit.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    save_json(output/'ssim-audit.json', result)
     return result
