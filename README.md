@@ -89,7 +89,7 @@ codex-skills/
 
 ## 可移植性检查
 
-[`$portability-check`](plugins/portability-check/skills/portability-check/SKILL.md) 检查代码、配置、文档或工作流程是否把当前环境的偶然条件当成了必要前提。它会区分明确约定和隐含依赖，给出能触发问题的具体场景。默认只检查。
+[`$portability-check`](plugins/portability-check/skills/portability-check/SKILL.md) 找出影响复用的隐含环境依赖，默认只检查。
 
 ```text
 使用 $portability-check 检查这次改动。从别的目录运行，哪些输入或输出可能悄悄换了位置？
