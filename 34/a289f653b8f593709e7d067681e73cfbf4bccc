@@ -1,0 +1,23 @@
+README.md
+  s_3198a253c247e2::t_a4bee5c869e6af 92
+SKILL_TOKEN_REPORT.md
+  s_3198a253c247e2::t_44ff5f9860be0a 12,17
+plugins/portability-check/skills/portability-check/SKILL.md
+  s_3198a253c247e2::t_b0be9c61c759f0 3,8,10,12,14,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "34a289f653b8f593709e7d067681e73cfbf4bccc",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
