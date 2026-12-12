@@ -63,8 +63,7 @@ codex-skills/
     │       ├── session-archive-checker/SKILL.md
     │       └── try-archive/
     │           ├── SKILL.md
-    │           ├── agents/openai.yaml
-    │           └── references/examples.md
+    │           └── agents/openai.yaml
     └── knowledge-pr/
         ├── .codex-plugin/plugin.json
         └── skills/knowledge-pr/
@@ -126,13 +125,7 @@ Skill 的 `agents/openai.yaml` 设置 `allow_implicit_invocation: false`，禁�
 
 ## 会话检查与尝试归档
 
-安装 `Session Archive Checker` 即包含两个 Skill，无需分别安装：
+安装 `Session Archive Checker` 后可使用两个 Skill。
 
-- `$session-archive-checker`：只检查并给建议，不清理、不执行归档；原有标题标记规则不变。
-- `$try-archive`：先读取同插件的检查 Skill，完整检查通过后，清理明确安全的本次临时项，复查后直接归档当前会话。
-
-```text
-使用 $try-archive，处理安全的临时文件，检查通过后直接归档当前会话。
-```
-
-`try-archive` 设置 `allow_implicit_invocation: false`，仅明确调用，不会因问“能归档吗”就执行。未提交代码、有用途的文件及不能安全判断的可选项会保留，不自动 commit、push 或合并 PR。存在未完成事项或关键疑问时停止；环境不支持正式归档能力时不清理、不伪装成功。检查规则通过相对路径引用原 Skill，不维护第二份标准。
+- `$session-archive-checker` 只读检查任务、成果和遗留事项。本次未提交的正式改动默认阻止归档，除非你明确要求保留。
+- `$try-archive` 仅在明确调用时执行。它复用同一检查，先回收安全的临时资源，再集中询问需要你决定的事项。处理后复查，通过就归档当前会话。
