@@ -1,0 +1,31 @@
+README.md
+  s_3198a253c247e2::t_fc8651c64d8944 66,128,130-131
+SKILL_TOKEN_REPORT.md
+  s_3198a253c247e2::t_40ac425f0bff84 13-14,17
+plugins/session-archive-checker/.codex-plugin/plugin.json
+  s_3198a253c247e2::t_3e3a2cbd8ef2e2 3-4
+plugins/session-archive-checker/skills/session-archive-checker/SKILL.md
+  s_3198a253c247e2::t_fa254c864ffde4 3,6,8,10,12,14-16,18,20,22-24
+plugins/session-archive-checker/skills/session-archive-checker/agents/openai.yaml
+  s_3198a253c247e2::t_a781ddc8b84c09 2
+plugins/session-archive-checker/skills/try-archive/SKILL.md
+  s_3198a253c247e2::t_c3ae8039d45ecb 3,8,10-13
+plugins/session-archive-checker/skills/try-archive/agents/openai.yaml
+  s_3198a253c247e2::t_7046366c559e17 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d042ea3066a4057f64c45b60df14acc1b337cd2b",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
