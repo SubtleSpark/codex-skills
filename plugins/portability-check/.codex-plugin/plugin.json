@@ -1,0 +1,13 @@
+{
+  "name": "portability-check",
+  "version": "0.1.0",
+  "description": "Review reusable work for hidden assumptions about its location, users and environment.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Portability Check",
+    "shortDescription": "Find hidden dependencies that break reuse across environments",
+    "developerName": "jun",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}

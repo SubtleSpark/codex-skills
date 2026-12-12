@@ -1,0 +1,4 @@
+interface:
+  display_name: "可移植性检查"
+  short_description: "检查换目录、换机器或换人使用时，哪些隐含前提会让结果出错"
+  default_prompt: "使用 $portability-check 检查这份内容依赖了哪些未说明的环境条件，给出具体反例和最小修正建议。"

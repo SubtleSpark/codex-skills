@@ -5,6 +5,7 @@
 当前内容：
 
 - marketplace：`codex-skills`
+- plugin：`Portability Check`（`portability-check`）
 - plugin：`Go Call Graph Analyzer`（`go-call-graph-analyzer`）
 - plugin：`Java Call Graph Analyzer`（`java-call-graph-analyzer`）
 - plugin：`Knowledge PR`（`knowledge-pr`）
@@ -41,6 +42,11 @@ codex-skills/
 │       └── marketplace.json
 ├── README.md
 └── plugins/
+    ├── portability-check/
+    │   ├── .codex-plugin/plugin.json
+    │   └── skills/portability-check/
+    │       ├── SKILL.md
+    │       └── agents/openai.yaml
     ├── go-call-graph-analyzer/
     │   ├── .codex-plugin/plugin.json
     │   └── skills/callgraph-analyzer/
@@ -78,6 +84,17 @@ codex-skills/
 - plugin：`session-archive-checker`
 - skill：`session-archive-checker`
 - skill：`try-archive`
+- plugin：`portability-check`
+- skill：`portability-check`
+
+## 可移植性检查
+
+[`$portability-check`](plugins/portability-check/skills/portability-check/SKILL.md) 检查代码、配置、文档或工作流程是否把当前环境的偶然条件当成了必要前提。它会区分明确约定和隐含依赖，给出能触发问题的具体场景。默认只检查。
+
+```text
+使用 $portability-check 检查这次改动。从别的目录运行，哪些输入或输出可能悄悄换了位置？
+使用 $portability-check 检查这份交接文档。新同事只有仓库和文档列出的权限，能复现结果吗？
+```
 
 ## 知识回流
 
