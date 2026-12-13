@@ -1,0 +1,25 @@
+SKILL_TOKEN_REPORT.md
+  s_3198a253c247e2::t_ce5e243de891bb 13,17
+docs/adr/session-archive-checker/0001-会话归档的职责与判定原则.md
+  s_3198a253c247e2::t_a50e443ef9a543 12-15
+plugins/session-archive-checker/.codex-plugin/plugin.json
+  s_3198a253c247e2::t_c592d2a31c7654 3
+plugins/session-archive-checker/skills/session-archive-checker/SKILL.md
+  s_3198a253c247e2::t_652522691bcf95 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "76a1f84fb8abd5b5339f0785cbd21933474c4834",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
