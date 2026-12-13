@@ -1,0 +1,21 @@
+README.md
+  s_3198a253c247e2::t_351c841b02f4ac 1,3-36,40,44,47-49,51-58,62,71,82-83
+plugins/video-to-ppt/skills/video-to-ppt/references/runtime.md
+  s_3198a253c247e2::t_d2492fa41ae19e 68-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "febf8c4f3e7c298617d296f3692cd43cbd315603",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
