@@ -37,6 +37,14 @@ ADR 放在 `docs/adr/<plugin>/`，每个 Plugin 独立编号，文件名用 `000
 
 示例 [会话归档的职责与判定原则](docs/adr/session-archive-checker/0001-会话归档的职责与判定原则.md)。
 
+## 第一性原理
+
+[`$first-principles`](plugins/first-principles/skills/first-principles/SKILL.md) 仅手动触发，可与其他 Skill 组合使用。[设计取舍与消融实验](docs/adr/first-principles/0001-用三条原则手动触发设计反思.md)
+
+```text
+用 $first-principles 重新审视这个方案，哪些复杂度可以省去？
+```
+
 ## 可移植性检查
 
 [`$portability-check`](plugins/portability-check/skills/portability-check/SKILL.md) 找出影响复用的隐含环境依赖，默认只检查。
