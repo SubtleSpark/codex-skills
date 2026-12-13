@@ -1,0 +1,32 @@
+.agents/plugins/marketplace.json
+  s_3198a253c247e2::t_aa5cd5b6db4de2 8-18
+  s_3198a253c247e2::t_450f0b01c769e9 7
+plugins/first-principles/skills/first-principles/SKILL.md
+  s_3198a253c247e2::t_df7eb2835c9044 1-12
+README.md
+  s_3198a253c247e2::t_aa5cd5b6db4de2 40-47
+SKILL_TOKEN_REPORT.md
+  s_3198a253c247e2::t_470bdf25569463 9,18
+docs/adr/first-principles/0001-用三条原则手动触发设计反思.md
+  s_3198a253c247e2::t_ff972db8132447 1-17
+plugins/first-principles/.codex-plugin/plugin.json
+  s_3198a253c247e2::t_e136566c670126 1-13
+plugins/first-principles/skills/first-principles/agents/openai.yaml
+  s_3198a253c247e2::t_7d1b889b2adcff 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "48df5f21e7235ef552fc7643e2c00bc22572eb81",
+  "prompts": {},
+  "sessions": {
+    "s_3198a253c247e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aa0-c66e-7b10-b4d9-245458ba7cbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
