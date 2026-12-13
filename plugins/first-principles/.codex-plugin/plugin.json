@@ -1,0 +1,13 @@
+{
+  "name": "first-principles",
+  "version": "0.1.0",
+  "description": "Revisit assumptions and find the simplest solution that meets the actual requirements.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "First Principles",
+    "shortDescription": "Reconsider a design from first principles on request",
+    "developerName": "jun",
+    "category": "Productivity",
+    "capabilities": ["Read"]
+  }
+}

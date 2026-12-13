@@ -1,0 +1,6 @@
+interface:
+  display_name: "第一性原理"
+  short_description: "从真实需求和必要约束出发，重新审视方案，找出可以省去的复杂度"
+  default_prompt: "用 $first-principles 重新审视这个方案，哪些复杂度可以省去？"
+policy:
+  allow_implicit_invocation: false
