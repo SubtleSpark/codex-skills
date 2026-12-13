@@ -65,3 +65,11 @@ pHash：灰度LANCZOS缩为32×32，DCT-II左上8×8系数，与全部64个系�
 第二阶段仅改变导出清单，不删除原始图片。矩阵相似并不等于语义相同，尤其小字、局部数字与转场仍需核查；不为得到某个页数调阈值。
 
 所有清单采样ID与时间都指原始网格，不重新编号。samples.json中status=stability_rejected的样本page/representative为null，stability保留两侧分数和原因，不虚构去重归属。automatic_merges只统计合格样本的去重，stability_rejected_samples单独统计；两者相加再加retained_pages应等于原始样本总数。
+
+## 回归测试
+
+在已具备上述依赖的环境中，从本 Skill 目录运行。测试自行生成样例，无需提供视频。
+
+```bash
+python -B -m unittest discover -s tests -v
+```
